@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { KeyRound, ShieldAlert, Loader2, Building2 } from "lucide-react";
+import { KeyRound, ShieldAlert, Loader2, Building2, RotateCcw } from "lucide-react";
 import centrimLogo from "@/assets/centrim-life-logo.png";
 import kioskBg from "@/assets/kiosk-bg.jpg";
 import { useKioskDevice } from "@/contexts/KioskDeviceContext";
@@ -83,6 +83,8 @@ export function KioskActivation() {
 
 /** Shown when the device key has been paused, turned off or has run out. */
 export function KioskDeviceBlocked({ reason }: { reason: string }) {
+  const { forget } = useKioskDevice();
+
   return (
     <div className="min-h-screen relative flex items-center justify-center p-6">
       <div className="fixed inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${kioskBg})` }} />
@@ -93,6 +95,17 @@ export function KioskDeviceBlocked({ reason }: { reason: string }) {
         </div>
         <h1 className="text-2xl font-bold text-foreground">Kiosk unavailable</h1>
         <p className="text-base text-muted-foreground">{reason}</p>
+        <button
+          type="button"
+          onClick={() => void forget()}
+          className="w-full h-14 rounded-xl bg-primary text-primary-foreground text-base font-semibold transition-transform active:scale-[0.99] flex items-center justify-center gap-2"
+        >
+          <RotateCcw className="h-5 w-5" aria-hidden />
+          Set up again
+        </button>
+        <p className="text-xs text-muted-foreground">
+          A member of staff will need a new 12-character activation code.
+        </p>
       </main>
     </div>
   );
